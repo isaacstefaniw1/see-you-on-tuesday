@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>See You on Tuesday</title>
+<style>
+  :root {
+    --ground: #f4f2ec;
+    --ink: #20242f;
+    --muted: #6f7386;
+    --accent: #c9761f;
+    --rule: rgba(32, 36, 47, 0.18);
+    --card: rgba(32, 36, 47, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #171a26;
+      --ink: #eceada;
+      --muted: #8b8fa3;
+      --accent: #e0862f;
+      --rule: rgba(236, 234, 218, 0.22);
+      --card: rgba(236, 234, 218, 0.06);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #171a26;
+    --ink: #eceada;
+    --muted: #8b8fa3;
+    --accent: #e0862f;
+    --rule: rgba(236, 234, 218, 0.22);
+    --card: rgba(236, 234, 218, 0.06);
+  }
+  :root[data-theme="light"] {
+    --ground: #f4f2ec;
+    --ink: #20242f;
+    --muted: #6f7386;
+    --accent: #c9761f;
+    --rule: rgba(32, 36, 47, 0.18);
+    --card: rgba(32, 36, 47, 0.05);
+  }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    transition: background-color 0.3s ease;
+  }
+  main {
+    max-width: 36rem;
+    padding: 3rem 1.5rem 4rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    align-items: center;
+  }
+  blockquote {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(1.5rem, 5.2vw, 2.2rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(0.6rem);
+    animation: rise 0.7s ease 0.15s forwards;
+  }
+  .punchline {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    color: var(--accent);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(0.6rem);
+    animation: rise 0.7s ease 1.4s forwards;
+  }
+  .finger {
+    font-size: 3rem;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(1rem) scale(0.5) rotate(-12deg);
+    animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 2.2s forwards;
+  }
+  @keyframes pop {
+    to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    width: 100%;
+  }
+  @media (min-width: 560px) {
+    .extras { grid-template-columns: 1fr 1fr; }
+  }
+  .cardlet {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem 1.2rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(0.6rem);
+    animation: rise 0.6s ease forwards;
+  }
+  .cardlet:nth-child(1) { animation-delay: 2.7s; }
+  .cardlet:nth-child(2) { animation-delay: 2.95s; }
+  .cardlet .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .cardlet .body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .cardlet .fine {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .foot button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--accent);
+    cursor: pointer;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .foot button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    blockquote, .punchline, .finger, .cardlet { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+<main>
+  <div class="eyebrow">See you on Tuesday</div>
+  <figure>
+    <blockquote id="setup"></blockquote>
+    <div class="punchline" id="punch"></div>
+    <div class="finger" id="finger" aria-label="middle finger">&#x1F595;</div>
+  </figure>
+  <div class="extras">
+    <div class="cardlet" id="hackCard">
+      <div class="label" id="hackLabel">Life advice</div>
+      <div class="body" id="hack"></div>
+    </div>
+    <div class="cardlet" id="ideaCard">
+      <div class="label">Market fact</div>
+      <div class="body" id="idea"></div>
+      <div class="fine">Educational only — not financial advice.</div>
+    </div>
+  </div>
+  <div class="foot">Scan again for a fresh set — or <button id="again" type="button">hit me again</button></div>
+</main>
+<script>
+  const JOKES = [
+    ["I'm reading a book about anti-gravity.", "It's impossible to put down."],
+    ["Why don't skeletons fight each other?", "They don't have the guts."],
+    ["I used to hate facial hair.", "But then it grew on me."],
+    ["What do you call a fish with no eyes?", "A fsh."],
+    ["I only know 25 letters of the alphabet.", "I don't know y."],
+    ["How do you make a tissue dance?", "You put a little boogie in it."],
+    ["What do you call cheese that isn't yours?", "Nacho cheese."],
+    ["I ordered a chicken and an egg online.", "I'll let you know."],
+    ["Why did the scarecrow win an award?", "He was outstanding in his field."],
+    ["I don't trust stairs.", "They're always up to something."],
+    ["What does a lemon say when it answers the phone?", "Yellow!"],
+    ["I made a pencil with two erasers.", "It was pointless."],
+    ["Why can't a nose be twelve inches long?", "Because then it would be a foot."],
+    ["I'm on a seafood diet.", "I see food, and I eat it."],
+    ["What do you call a fake noodle?", "An impasta."],
+    ["Did you hear about the restaurant on the moon?", "Great food, no atmosphere."],
+    ["Why did the coffee file a police report?", "It got mugged."],
+    ["How does a penguin build its house?", "Igloos it together."],
+    ["I used to play piano by ear.", "Now I use my hands."],
+    ["What do you call an elephant that doesn't matter?", "An irrelephant."],
+    ["Why do bees have sticky hair?", "Because they use honeycombs."],
+    ["I asked my dog what two minus two is.", "He said nothing."],
+    ["What's brown and sticky?", "A stick."],
+    ["Why did the bicycle fall over?", "It was two-tired."],
+    ["I'd tell you a construction joke...", "But I'm still working on it."],
+    ["What do you call a belt made of watches?", "A waist of time."],
+    ["Why don't eggs tell jokes?", "They'd crack each other up."],
+    ["I stayed up all night wondering where the sun went.", "Then it dawned on me."],
+    ["What did the ocean say to the beach?", "Nothing. It just waved."],
+    ["Dad, can you put my shoes on?", "No, I don't think they'll fit me."],
+    ["How many apples grow on a tree?", "All of them."],
+    ["When's the best time to go to the dentist?", "Tooth-hurty."],
+    ["Why did the math book look so sad?", "It had too many problems."],
+    ["Can February March?", "No, but April May."],
+    ["What do you call a cow with no legs?", "Ground beef."],
+    ["I'm afraid of the calendar.", "Its days are numbered."],
+    ["Dad, I'm hungry.", "Hi Hungry, I'm Dad."],
+    ["What do you call a sad cup of coffee?", "A depresso."],
+    ["Why couldn't the leopard play hide and seek?", "Because he was always spotted."],
+    ["Singing in the shower is fun until you get soap in your mouth.", "Then it's a soap opera."]
+  ];
+  const ADVICE = [
+    ["Nutrition", "Eat protein at breakfast and you'll snack less all day — your 3pm self is built at 7am."],
+    ["Nutrition", "Most people are chronically low on fibre, not protein. Vegetables, oats, legumes — your gut will write you a thank-you note."],
+    ["Nutrition", "Drink a glass of water before your coffee. You're not tired, you're a raisin."],
+    ["Nutrition", "Don't drink your calories. Juice is just soft drink with a gym membership."],
+    ["Nutrition", "Shop the perimeter of the supermarket — the real food hugs the walls, the packets live in the middle."],
+    ["Nutrition", "The 80/20 rule beats every diet: eat well 80% of the time and nobody has to hear about it at dinner parties."],
+    ["Nutrition", "Eat the rainbow. Skittles don't count, and yes, someone always asks."],
+    ["Health", "A 10-minute walk after meals flattens your blood sugar spike. Old Italian grandparents knew this all along."],
+    ["Health", "Sleep 7–9 hours. It's the only performance-enhancing drug that's free, legal, and you keep refusing to take it."],
+    ["Health", "Lift something heavy twice a week. Muscle is the retirement account your body actually pays out."],
+    ["Health", "Sunscreen every morning. The sun is patient and keeps receipts."],
+    ["Health", "Every 20 minutes of screens, look at something 20 metres away for 20 seconds. Your eyes weren't built for spreadsheets."],
+    ["Health", "Get your bloodwork done once a year. You service the car more often than yourself."],
+    ["Health", "Floss the teeth you'd like to keep. Your dentist has heard every excuse; the plaque hasn't."],
+    ["Health", "The best exercise is the one you'll actually do again on Thursday."],
+    ["Relationships", "Put the phone face-down when someone's talking to you. Attention is the only gift you can't fake."],
+    ["Relationships", "Compliment people specifically. 'You're great' bounces off; 'you handled that meeting brilliantly' sticks for years."],
+    ["Relationships", "Don't keep score in a marriage. Both people doing 60% is the only maths that works."],
+    ["Relationships", "After an argument, repair fast. Being right is worth about ten minutes; being close is worth the rest."],
+    ["Relationships", "Listen to understand, not to reload."],
+    ["Relationships", "Schedule your friends like meetings, because the ones without a calendar slot quietly stop happening."],
+    ["Relationships", "Call your parents. One day the phone will just ring."],
+    ["Life", "Comparison is the thief of joy, and social media is its getaway car."],
+    ["Life", "Do the hard thing first. It doesn't get easier at 4pm — it just gets company."],
+    ["Life", "Write it down. Your brain is for having ideas, not for storing them."],
+    ["Life", "Say no to good things so you can say yes to great ones. Your calendar is a budget, not a wishlist."],
+    ["Life", "Nobody is thinking about you as much as you fear. This is terrible for the ego and fantastic for the nerves."],
+    ["Life", "If it won't matter in five years, don't give it more than five minutes."],
+    ["Life", "You don't need more motivation, you need fewer decisions. Lay the gym clothes out the night before."],
+    ["Life", "Start before you're ready. Ready is a place you arrive by starting."]
+  ];
+  const FACTS = [
+    "The world's first stock exchange opened in Amsterdam in 1602 to trade shares of the Dutch East India Company — the first company to issue public stock.",
+    "The New York Stock Exchange began in 1792 with 24 brokers signing the Buttonwood Agreement under a buttonwood tree on Wall Street.",
+    "The S&P 500 has returned roughly 10% a year on average over the last century — closer to 7% after inflation.",
+    "Rule of 72: divide 72 by an annual return to estimate how long money takes to double. At 8%, about nine years.",
+    "Missing just the 10 best trading days over a few decades can roughly halve your total return — and the best days tend to land right next to the worst ones.",
+    "Around 90% of professional fund managers underperform their benchmark index over a 15-year stretch, per S&P's SPIVA scorecards.",
+    "Harry Markowitz, who won a Nobel Prize for portfolio theory, called diversification 'the only free lunch in investing.'",
+    "The first retail index fund launched in 1976 and was mocked on Wall Street as 'Bogle's Folly.' It became Vanguard's flagship and changed investing forever.",
+    "Reinvested dividends have historically supplied a huge slice of total sharemarket returns — around a third or more over long periods.",
+    "Bull markets have historically lasted several times longer than bear markets — pessimism is loud, but optimism has had more calendar time.",
+    "The US sharemarket has fallen about 14% at some point in an average year — and still finished higher in roughly three out of four years.",
+    "Markets are forward-looking: shares often start rising in the middle of a recession, well before the economic news improves.",
+    "'Tulip mania' in 1637 Holland is the most famous early bubble — at its peak, single tulip bulbs traded for more than houses.",
+    "The terms bull and bear come from how each animal attacks: a bull thrusts its horns up, a bear swipes its paws down.",
+    "'Blue chip' comes from poker, where the blue chips were traditionally the most valuable on the table.",
+    "Warren Buffett bought his first shares at age 11 — and says he still regrets starting so late.",
+    "Berkshire Hathaway, now one of the world's most valuable companies, started life as a failing textile mill Buffett later called his worst investment.",
+    "At 3% inflation, the purchasing power of cash roughly halves every 24 years — which is why 'safe' money quietly shrinks.",
+    "Studies of investor behaviour consistently find the average fund investor earns less than the funds they invest in — the gap comes from buying high and selling low.",
+    "Seasonal patterns like the 'January effect' largely faded once they became widely known — markets tend to arbitrage away published anomalies.",
+    "Australia's superannuation system holds one of the largest pools of retirement savings on Earth — several trillion dollars, for a country of 27 million.",
+    "Franking credits — Australia's system for refunding company tax on dividends — launched in 1987 and are a big reason ASX companies pay high dividends.",
+    "The ASX's predecessor exchanges date to the 1800s gold rushes; miners' share clubs in places like Ballarat and Bendigo were among the first.",
+    "A US dollar kept in cash since 1926 would be worth about the same dollar today; invested in large US stocks, it would be worth thousands.",
+    "Compounding rewards time more than skill: money at 7% doubles every decade, so a 25-year-old's dollar can double five times by 75."
+  ];
+  const setup = document.getElementById("setup");
+  const punch = document.getElementById("punch");
+  const finger = document.getElementById("finger");
+  const hack = document.getElementById("hack");
+  const hackLabel = document.getElementById("hackLabel");
+  const idea = document.getElementById("idea");
+  const hackCard = document.getElementById("hackCard");
+  const ideaCard = document.getElementById("ideaCard");
+  function pick(arr, last) {
+    let i;
+    do { i = Math.floor(Math.random() * arr.length); } while (i === last && arr.length > 1);
+    return i;
+  }
+  let lastJ = -1, lastH = -1, lastF = -1;
+  function draw() {
+    lastJ = pick(JOKES, lastJ);
+    lastH = pick(ADVICE, lastH);
+    lastF = pick(FACTS, lastF);
+    setup.textContent = "“" + JOKES[lastJ][0] + "”";
+    punch.textContent = JOKES[lastJ][1];
+    hackLabel.textContent = ADVICE[lastH][0];
+    hack.textContent = ADVICE[lastH][1];
+    idea.textContent = FACTS[lastF];
+    for (const el of [setup, punch, finger, hackCard, ideaCard]) {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    }
+  }
+  draw();
+  document.getElementById("again").addEventListener("click", draw);
+</script>
+
+</body>
+</html>
