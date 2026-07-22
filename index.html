@@ -126,6 +126,10 @@
   }
   .cardlet:nth-child(1) { animation-delay: 2.7s; }
   .cardlet:nth-child(2) { animation-delay: 2.95s; }
+  .cardlet.roast { animation-delay: 3.2s; }
+  @media (min-width: 560px) {
+    .cardlet.roast { grid-column: 1 / -1; }
+  }
   .cardlet .label {
     font-size: 0.65rem;
     letter-spacing: 0.24em;
@@ -189,6 +193,11 @@
       <div class="label">Market fact</div>
       <div class="body" id="idea"></div>
       <div class="fine">Educational only — not financial advice.</div>
+    </div>
+    <div class="cardlet roast" id="roastCard">
+      <div class="label">The roast</div>
+      <div class="body" id="roast"></div>
+      <div class="fine">It's love, gang.</div>
     </div>
   </div>
   <div class="foot">Scan again for a fresh set — or <button id="again" type="button">hit me again</button></div>
@@ -295,6 +304,30 @@
     "A US dollar kept in cash since 1926 would be worth about the same dollar today; invested in large US stocks, it would be worth thousands.",
     "Compounding rewards time more than skill: money at 7% doubles every decade, so a 25-year-old's dollar can double five times by 75."
   ];
+  const ROASTS = [
+    "Back again, huh. You scan this thing like it owes you money, gang.",
+    "You've got the energy of a substitute teacher on a Friday afternoon, and honestly? I respect it.",
+    "Scanning QR codes for fun. Brother, you're out here living like a raccoon with a library card.",
+    "You strike me as somebody who claps when the plane lands. Never change, king.",
+    "You look like you'd lose an argument with a self-checkout machine and then apologise to it.",
+    "You're the human version of a phone on 4% acting brave.",
+    "Standing there scanning squares like a pigeon at a chess tournament. Beautiful.",
+    "You walk like your shoes are rented, dawg. I don't know what it means either but it's true.",
+    "This might be your third scan today. The barcode ain't gonna love you back, brother.",
+    "You've got that 'uses the phone flashlight to find the light switch' energy about you.",
+    "You seem like the type to say 'no worries if not' to your own reflection.",
+    "Whoever raised you did their absolute best, and honestly that's the scariest part.",
+    "You have the confidence of a man returning a half-eaten rotisserie chicken without the receipt.",
+    "Out here scanning mystery codes in public. Gang, that's how the government finds out you're lonely.",
+    "You've got the aura of a gas station hot dog. Questionable, but deeply comforting.",
+    "You seem like you'd thank an ATM. And you know what? The world needs that.",
+    "Every time you scan this, somewhere out there a possum feels understood.",
+    "You look like your favourite exercise is carrying all the groceries in one trip out of spite.",
+    "I bet your search history reads like a cry for help written by a golden retriever.",
+    "You're one unread email away from a whole personality, and buddy, I believe in you.",
+    "You give off 'waves at Roombas' energy, and science hasn't got a cure for that yet.",
+    "You look like you practise your order in the drive-through line and still panic. Same, gang. Same."
+  ];
   const setup = document.getElementById("setup");
   const punch = document.getElementById("punch");
   const finger = document.getElementById("finger");
@@ -308,17 +341,21 @@
     do { i = Math.floor(Math.random() * arr.length); } while (i === last && arr.length > 1);
     return i;
   }
-  let lastJ = -1, lastH = -1, lastF = -1;
+  const roast = document.getElementById("roast");
+  const roastCard = document.getElementById("roastCard");
+  let lastJ = -1, lastH = -1, lastF = -1, lastR = -1;
   function draw() {
     lastJ = pick(JOKES, lastJ);
     lastH = pick(ADVICE, lastH);
     lastF = pick(FACTS, lastF);
+    lastR = pick(ROASTS, lastR);
     setup.textContent = "“" + JOKES[lastJ][0] + "”";
     punch.textContent = JOKES[lastJ][1];
     hackLabel.textContent = ADVICE[lastH][0];
     hack.textContent = ADVICE[lastH][1];
     idea.textContent = FACTS[lastF];
-    for (const el of [setup, punch, finger, hackCard, ideaCard]) {
+    roast.textContent = ROASTS[lastR];
+    for (const el of [setup, punch, finger, hackCard, ideaCard, roastCard]) {
       el.style.animation = "none";
       void el.offsetWidth;
       el.style.animation = "";
